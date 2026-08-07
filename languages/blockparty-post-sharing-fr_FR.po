@@ -5,8 +5,8 @@ msgstr ""
 "Project-Id-Version: Blockparty Post Sharing 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blockparty-post-"
 "sharing\n"
-"POT-Creation-Date: 2026-06-19T13:34:14+00:00\n"
-"PO-Revision-Date: 2026-06-19 15:34+0200\n"
+"POT-Creation-Date: 2026-08-07T14:19:19+00:00\n"
+"PO-Revision-Date: 2026-08-07 16:19+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -123,6 +123,15 @@ msgstr "Impossible de copier le lien"
 #: build/blockparty-post-sharing/view.js:1
 msgid "Unable to share"
 msgstr "Impossible de partager"
+
+#: build/blockparty-post-sharing/view.js:1
+msgid "Share on social networks"
+msgstr "Partager sur les réseaux sociaux"
+
+#. translators: %s: social network name
+#: build/blockparty-post-sharing/view.js:2
+msgid "Share on %s"
+msgstr "Partager sur %s"
 
 #: build/blockparty-post-sharing/block.json
 msgctxt "block title"

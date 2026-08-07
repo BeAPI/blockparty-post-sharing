@@ -324,10 +324,7 @@ This plugin is distributed under the GPL-2.0-or-later license.
 
 ## 📝 Changelog
 
-See [readme.txt](readme.txt) for the full version history. Recent highlights:
-
-- **1.0.0**
-  - Initial release with copy and share buttons, editable labels, icons, responsive display settings, and WordPress Playground blueprint.
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 
 ---
 

@@ -76,7 +76,7 @@ missing=()
 for f in \
 	.plugin-data \
 	package.json \
-	blockparty-modal.php \
+	blockparty-post-sharing.php \
 	readme.txt \
 	.wordpress-org/blueprints/blueprint.json \
 	CHANGELOG.md
@@ -118,13 +118,13 @@ if [ "$BP_REF" != "$NEW_VER" ]; then
 	fail=1
 fi
 
-if ! grep -F "* Version:" blockparty-modal.php | head -1 | grep -qF "$NEW_VER"; then
-	echo "::error::blockparty-modal.php plugin header Version must be ${NEW_VER}"
+if ! grep -F "* Version:" blockparty-post-sharing.php | head -1 | grep -qF "$NEW_VER"; then
+	echo "::error::blockparty-post-sharing.php plugin header Version must be ${NEW_VER}"
 	fail=1
 fi
 
-if ! grep -qF "define( 'BLOCKPARTY_MODAL_VERSION', '$NEW_VER' );" blockparty-modal.php; then
-	echo "::error::blockparty-modal.php define BLOCKPARTY_MODAL_VERSION must be '${NEW_VER}'"
+if ! grep -qF "define( 'BLOCKPARTY_POST_SHARING_VERSION', '$NEW_VER' );" blockparty-post-sharing.php; then
+	echo "::error::blockparty-post-sharing.php define BLOCKPARTY_POST_SHARING_VERSION must be '${NEW_VER}'"
 	fail=1
 fi
 
