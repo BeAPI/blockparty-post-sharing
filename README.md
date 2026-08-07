@@ -90,9 +90,44 @@ add_filter( 'blockparty_post_sharing_breakpoint', function () {
 - **Parameters:** `int` — Breakpoint width in pixels.
 - **Default:** `600`
 
-### Icon customization
+### Share networks (fallback menu)
 
-Default icons are exposed as CSS custom properties on `.wp-block-blockparty-post-sharing-button`:
+When the Web Share API is unavailable, the Share button opens a menu of social networks. Themes and plugins can customize the list with:
+
+```php
+add_filter( 'blockparty_post_sharing_networks', function ( $networks, $url, $title, $post_id ) {
+	// Remove WhatsApp.
+	$networks = array_values(
+		array_filter(
+			$networks,
+			static function ( $network ) {
+				return ( $network['id'] ?? '' ) !== 'whatsapp';
+			}
+		)
+	);
+
+	// Add Mastodon.
+	$networks[] = [
+		'id'    => 'mastodon',
+		'label' => 'Mastodon',
+		'url'   => 'https://mastodon.social/share?text=' . rawurlencode( $title . ' ' . $url ),
+	];
+
+	return $networks;
+}, 10, 4 );
+```
+
+- **Filter name:** `blockparty_post_sharing_networks`
+- **Parameters:**
+  - `array $networks` — List of networks (`id`, `label`, `url`)
+  - `string $url` — Post permalink
+  - `string $title` — Post title
+  - `int $post_id` — Post ID
+- **Default:** Facebook, X, Bluesky, LinkedIn, WhatsApp
+
+### Icon and menu customization
+
+Default icons and the share fallback menu are exposed as CSS custom properties on `.wp-block-blockparty-post-sharing-button`:
 
 ```css
 .wp-block-blockparty-post-sharing-button {
@@ -101,6 +136,30 @@ Default icons are exposed as CSS custom properties on `.wp-block-blockparty-post
 	--wp-block-blockparty-post-sharing-button-check-icon: url( '/path/to/check.svg' );
 	--wp-block-blockparty-post-sharing-button-icon-size: 1.25rem;
 	--wp-block-blockparty-post-sharing-button-icon-color: currentColor;
+
+	/* Share fallback menu */
+	--wp-block-blockparty-post-sharing-button-menu-offset: 0.5rem;
+	--wp-block-blockparty-post-sharing-button-menu-min-width: 12rem;
+	--wp-block-blockparty-post-sharing-button-menu-padding: 0.5rem;
+	--wp-block-blockparty-post-sharing-button-menu-gap: 0.25rem;
+	--wp-block-blockparty-post-sharing-button-menu-border-width: 1px;
+	--wp-block-blockparty-post-sharing-button-menu-border-style: solid;
+	--wp-block-blockparty-post-sharing-button-menu-border-color: currentColor;
+	--wp-block-blockparty-post-sharing-button-menu-border-radius: 0.25rem;
+	--wp-block-blockparty-post-sharing-button-menu-bg: #fff;
+	--wp-block-blockparty-post-sharing-button-menu-color: currentColor;
+	--wp-block-blockparty-post-sharing-button-menu-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+	--wp-block-blockparty-post-sharing-button-menu-link-padding: 0.5rem 0.75rem;
+	--wp-block-blockparty-post-sharing-button-menu-link-border-radius: 0.125rem;
+	--wp-block-blockparty-post-sharing-button-menu-link-hover-bg: rgba(0, 0, 0, 0.06);
+	--wp-block-blockparty-post-sharing-button-menu-link-gap: 0.5rem;
+	--wp-block-blockparty-post-sharing-button-menu-icon-size: 1.25rem;
+	--wp-block-blockparty-post-sharing-button-menu-icon-color: currentColor;
+	--wp-block-blockparty-post-sharing-button-menu-facebook-icon: url( '/path/to/facebook.svg' );
+	--wp-block-blockparty-post-sharing-button-menu-x-icon: url( '/path/to/x.svg' );
+	--wp-block-blockparty-post-sharing-button-menu-bluesky-icon: url( '/path/to/bluesky.svg' );
+	--wp-block-blockparty-post-sharing-button-menu-linkedin-icon: url( '/path/to/linkedin.svg' );
+	--wp-block-blockparty-post-sharing-button-menu-whatsapp-icon: url( '/path/to/whatsapp.svg' );
 }
 ```
 
@@ -121,7 +180,8 @@ blockparty-post-sharing/
 │       └── style.scss                # Frontend and editor styles
 ├── includes/                         # PHP classes
 │   ├── BlockRenderer.php             # Dynamic block rendering
-│   └── ResponsiveDisplay.php         # Responsive visibility rules
+│   ├── ResponsiveDisplay.php         # Responsive visibility rules
+│   └── ShareNetworks.php             # Share fallback networks (filterable)
 ├── build/                            # Compiled assets (blocks-manifest.php, etc.)
 ├── languages/                        # Translation files
 ├── .wordpress-org/blueprints/        # WordPress Playground blueprint
