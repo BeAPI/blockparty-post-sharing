@@ -324,15 +324,7 @@ This plugin is distributed under the GPL-2.0-or-later license.
 
 ## 📝 Changelog
 
-See [readme.txt](readme.txt) for the full version history. Recent highlights:
-
-- **1.1.0**
-  - Add a social share fallback menu when the Web Share API is unavailable (Facebook, X, Bluesky, LinkedIn, WhatsApp).
-  - Make share networks filterable via `blockparty_post_sharing_networks`.
-  - Style the fallback menu with CSS custom properties and network icons.
-  - Load plugin classes without Composer for manual installs.
-- **1.0.0**
-  - Initial release with copy and share buttons, editable labels, icons, responsive display settings, and WordPress Playground blueprint.
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 
 ---
 
