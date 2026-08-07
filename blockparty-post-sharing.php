@@ -22,7 +22,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( is_readable( __DIR__ . '/vendor/autoload.php' ) ) {
-	include_once __DIR__ . '/vendor/autoload.php';
+	require_once __DIR__ . '/vendor/autoload.php';
+} else {
+	require_once __DIR__ . '/includes/BlockRenderer.php';
+	require_once __DIR__ . '/includes/ResponsiveDisplay.php';
+	require_once __DIR__ . '/includes/ShareNetworks.php';
 }
 
 define( 'BLOCKPARTY_POST_SHARING_VERSION', '1.0.0' );

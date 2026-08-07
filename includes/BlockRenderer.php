@@ -63,6 +63,9 @@ class BlockRenderer {
 			'data-url'          => esc_url( $url ),
 			'data-title'        => esc_attr( $title ),
 			'data-copied-label' => esc_attr( $copied_label ),
+			'data-networks'     => wp_json_encode(
+				ShareNetworks::get_networks( $url, $title, (int) $post_id )
+			),
 		];
 
 		if ( ! empty( $wrapper_classes ) ) {

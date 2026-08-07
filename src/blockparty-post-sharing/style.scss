@@ -13,6 +13,28 @@
 	--wp-block-blockparty-post-sharing-button-copy-icon: url("./img/link.svg");
 	--wp-block-blockparty-post-sharing-button-share-icon: url("./img/share.svg");
 	--wp-block-blockparty-post-sharing-button-check-icon: url("./img/check.svg");
+	--wp-block-blockparty-post-sharing-button-menu-offset: 0.5rem;
+	--wp-block-blockparty-post-sharing-button-menu-min-width: 12rem;
+	--wp-block-blockparty-post-sharing-button-menu-padding: 0.5rem;
+	--wp-block-blockparty-post-sharing-button-menu-gap: 0.25rem;
+	--wp-block-blockparty-post-sharing-button-menu-border-width: 1px;
+	--wp-block-blockparty-post-sharing-button-menu-border-style: solid;
+	--wp-block-blockparty-post-sharing-button-menu-border-color: currentColor;
+	--wp-block-blockparty-post-sharing-button-menu-border-radius: 0.25rem;
+	--wp-block-blockparty-post-sharing-button-menu-bg: #fff;
+	--wp-block-blockparty-post-sharing-button-menu-color: currentColor;
+	--wp-block-blockparty-post-sharing-button-menu-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+	--wp-block-blockparty-post-sharing-button-menu-link-padding: 0.5rem 0.75rem;
+	--wp-block-blockparty-post-sharing-button-menu-link-border-radius: 0.125rem;
+	--wp-block-blockparty-post-sharing-button-menu-link-hover-bg: rgba(0, 0, 0, 0.06);
+	--wp-block-blockparty-post-sharing-button-menu-link-gap: 0.5rem;
+	--wp-block-blockparty-post-sharing-button-menu-icon-size: 1.25rem;
+	--wp-block-blockparty-post-sharing-button-menu-icon-color: currentColor;
+	--wp-block-blockparty-post-sharing-button-menu-facebook-icon: url("./img/facebook.svg");
+	--wp-block-blockparty-post-sharing-button-menu-x-icon: url("./img/x.svg");
+	--wp-block-blockparty-post-sharing-button-menu-bluesky-icon: url("./img/bluesky.svg");
+	--wp-block-blockparty-post-sharing-button-menu-linkedin-icon: url("./img/linkedin.svg");
+	--wp-block-blockparty-post-sharing-button-menu-whatsapp-icon: url("./img/whatsapp.svg");
 
 	&__actions {
 		display: flex;
@@ -63,6 +85,108 @@
 
 	&__share .wp-block-blockparty-post-sharing-button__icon {
 		mask-image: var(--wp-block-blockparty-post-sharing-button-share-icon);
+	}
+
+	&__share-wrap {
+		position: relative;
+		display: inline-flex;
+	}
+
+	&__share-menu {
+		position: absolute;
+		z-index: 10;
+		top: calc(100% + var(--wp-block-blockparty-post-sharing-button-menu-offset, 0.5rem));
+		left: 0;
+		min-width: var(--wp-block-blockparty-post-sharing-button-menu-min-width, 12rem);
+		padding: var(--wp-block-blockparty-post-sharing-button-menu-padding, 0.5rem);
+		border-width: var(--wp-block-blockparty-post-sharing-button-menu-border-width, 1px);
+		border-style: var(--wp-block-blockparty-post-sharing-button-menu-border-style, solid);
+		border-color: var(--wp-block-blockparty-post-sharing-button-menu-border-color, currentColor);
+		border-radius: var(--wp-block-blockparty-post-sharing-button-menu-border-radius, 0.25rem);
+		background-color: var(--wp-block-blockparty-post-sharing-button-menu-bg, #fff);
+		color: var(--wp-block-blockparty-post-sharing-button-menu-color, currentColor);
+		box-shadow: var(
+			--wp-block-blockparty-post-sharing-button-menu-shadow,
+			0 0.25rem 0.75rem rgba(0, 0, 0, 0.12)
+		);
+	}
+
+	&__share-menu[hidden] {
+		display: none;
+	}
+
+	&__share-menu-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp-block-blockparty-post-sharing-button-menu-gap, 0.25rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__share-menu-item {
+		margin: 0;
+	}
+
+	&__share-menu-link {
+		display: flex;
+		align-items: center;
+		gap: var(--wp-block-blockparty-post-sharing-button-menu-link-gap, 0.5rem);
+		padding: var(--wp-block-blockparty-post-sharing-button-menu-link-padding, 0.5rem 0.75rem);
+		border-radius: var(
+			--wp-block-blockparty-post-sharing-button-menu-link-border-radius,
+			0.125rem
+		);
+		color: inherit;
+		text-decoration: none;
+		line-height: 1.25;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(
+				--wp-block-blockparty-post-sharing-button-menu-link-hover-bg,
+				rgba(0, 0, 0, 0.06)
+			);
+			outline: none;
+		}
+	}
+
+	&__share-menu-icon {
+		display: block;
+		flex-shrink: 0;
+		width: var(--wp-block-blockparty-post-sharing-button-menu-icon-size, 1.25rem);
+		height: var(--wp-block-blockparty-post-sharing-button-menu-icon-size, 1.25rem);
+		background-color: var(
+			--wp-block-blockparty-post-sharing-button-menu-icon-color,
+			currentColor
+		);
+		mask-repeat: no-repeat;
+		mask-position: center;
+		mask-size: contain;
+	}
+
+	&__share-menu-link.is-facebook &__share-menu-icon {
+		mask-image: var(--wp-block-blockparty-post-sharing-button-menu-facebook-icon);
+	}
+
+	&__share-menu-link.is-x &__share-menu-icon {
+		mask-image: var(--wp-block-blockparty-post-sharing-button-menu-x-icon);
+	}
+
+	&__share-menu-link.is-bluesky &__share-menu-icon {
+		mask-image: var(--wp-block-blockparty-post-sharing-button-menu-bluesky-icon);
+	}
+
+	&__share-menu-link.is-linkedin &__share-menu-icon {
+		mask-image: var(--wp-block-blockparty-post-sharing-button-menu-linkedin-icon);
+	}
+
+	&__share-menu-link.is-whatsapp &__share-menu-icon {
+		mask-image: var(--wp-block-blockparty-post-sharing-button-menu-whatsapp-icon);
+	}
+
+	&__share-menu-label {
+		flex: 1 1 auto;
 	}
 
 	&__status {
