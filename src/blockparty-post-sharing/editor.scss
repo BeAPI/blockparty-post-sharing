@@ -9,12 +9,9 @@
 	}
 
 	&.is-display-preview-desktop.hide-copy-on-desktop &__copy,
-	&.is-display-preview-desktop.hide-share-on-desktop &__share {
-		display: none;
-	}
-
+	&.is-display-preview-desktop.hide-share-on-desktop &__share,
 	&.is-display-preview-mobile.hide-copy-on-mobile &__copy,
 	&.is-display-preview-mobile.hide-share-on-mobile &__share {
-		display: none;
+		opacity: .5;
 	}
 }
